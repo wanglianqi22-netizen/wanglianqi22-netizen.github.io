@@ -62,3 +62,15 @@
 @media(prefers-reduced-motion:reduce){.glasses,.bloom image,.wink{animation:none!important;transition:none}}
 
 #spread{grid-column:1/-1;justify-self:center;margin-inline:0}
+
+/* Keep the three destinations visible at tablet and phone widths. */
+@media(max-width:800px){
+ body header{display:grid;grid-template-columns:auto 1fr auto;gap:0;padding-inline:clamp(6px,3vw,24px)}
+ header .brand{font-size:clamp(15px,4.35vw,21px);letter-spacing:0;white-space:nowrap;min-height:44px}
+ body header #nav,body[data-page=home] header #nav{display:flex;justify-content:center;align-items:center;gap:0;margin:0;font-size:clamp(13px,3.58vw,16px);letter-spacing:0}
+ header #nav a,header #language{display:grid;place-items:center;min-height:44px;white-space:nowrap;transform:none}
+ header #nav a{padding-inline:clamp(5px,2.15vw,21px)}
+ header #language{margin:0;min-width:40px;font-size:14px}
+ header #nav a.on{ text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px }
+}
+@media(max-width:339px){body header{padding-inline:5px}header #nav a{padding-inline:4px}header #language{min-width:34px}}
