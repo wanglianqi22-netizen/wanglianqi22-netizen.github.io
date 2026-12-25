@@ -115,6 +115,21 @@ let v=points.find(x=>x.n&&x!==drag.s&&Math.abs(x.u-drag.s.u)<.09);points.forEach
 el.onpointerup=e=>{if(drag?.id!==e.pointerId)return;let {s,moved,target}=drag;drag=null;stars.forEach(x=>x.classList.remove('held','magnet'));if(!moved)tap(s);else if(target)join(s,target);else score()};
 el.onpointercancel=reset;el.onclick=e=>{if(e.detail===0&&!anim&&!drag)tap(points[i])}
 });
+// Reserve the actual rotated title block before sizing the portrait.
+function fitCover(){
+ if(!hero.clientWidth)return;
+ const actor=$('.actor'),sun=$('.sun');
+ if(!matchMedia('(max-width:800px) and (orientation:portrait)').matches){
+  actor.style.removeProperty('max-height');sun.style.removeProperty('top');return;
+ }
+ const box=hero.getBoundingClientRect();
+ const top=Math.ceil($('.letter strong').getBoundingClientRect().bottom-box.top)+10;
+ actor.style.maxHeight=Math.max(0,box.height*.98-top)+'px';
+ sun.style.top=Math.max(box.height*.71,top+sun.offsetWidth/2-6)+'px';
+}
+const coverObserver=new ResizeObserver(fitCover);
+[hero,$('.letter'),$('.letter strong')].forEach(el=>coverObserver.observe(el));
+window.addEventListener('resize',fitCover);
 $('#again').onclick=reset;new ResizeObserver(fit).observe(hero);reset();
 const surprise=document.createElement('button');surprise.id='surprise';surprise.innerHTML=icon+'<span data-z="随机放映" data-e="Shuffle"></span>';$('#view').before(surprise);
 let lastPick;
